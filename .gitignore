@@ -33,10 +33,6 @@
 .nuget/
 
 # Local Config
-src/bcmasto/appsettings.Development.json
-src/bcmasto/appsettings.*.json
-!src/bcmasto/appsettings.json
-src/bcmasto/Properties/launchSettings.json
 .env
 .env.local
 .env.*.local
@@ -66,3 +62,6 @@ Thumbs.db
 
 # Scripts
 deploy.sh
+
+# imagesharp license
+**/sixlabors.lic
