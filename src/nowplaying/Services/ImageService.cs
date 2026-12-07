@@ -6,7 +6,6 @@ using System.Net.Sockets;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
-using SixLabors.ImageSharp.Drawing.Processing;
 using NowPlaying.Models;
 using SixLabors.ImageSharp.Memory;
 
@@ -81,8 +80,7 @@ public class ImageService : IImageService
         int rows = (int)Math.Ceiling((double)count / cols);
 
         // Use the custom configuration to isolate memory pooling
-        using var canvas = new Image<Rgba32>(config, cols * CellSize, rows * CellSize);
-        canvas.Mutate(ctx => ctx.Fill(Color.Black));
+        using var canvas = new Image<Rgba32>(config, cols * CellSize, rows * CellSize, new Rgba32(0, 0, 0));
 
         using var semaphore = new SemaphoreSlim(1, 1); // To synchronize drawing on the canvas
         int successCount = 0;
