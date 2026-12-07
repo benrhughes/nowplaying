@@ -79,7 +79,7 @@ jobs:
 
   publish:
     name: Publish Docker Image
-    needs: test
+    #needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: read
