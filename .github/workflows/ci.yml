@@ -84,8 +84,6 @@ jobs:
     permissions:
       contents: read
       packages: write
-    env:
-      SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
 
     steps:
     - uses: actions/checkout@v4
@@ -110,6 +108,8 @@ jobs:
 
     - name: Build and push Docker image
       uses: docker/build-push-action@v5
+      env:
+        SIXLABORS_LICENSE_KEY: ${{ secrets.SIXLABORS_LICENSE_KEY }}
       with:
         context: .
         push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
