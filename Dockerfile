@@ -26,12 +26,15 @@ RUN dotnet restore nowplaying.sln
 # Copy the rest of the source code only after dependencies are restored
 COPY src/ .
 
-RUN dotnet test nowplaying.tests/nowplaying.tests.csproj --no-restore --verbosity minimal 
+# Mount secret for test build (compiles NowPlaying in Debug)
+RUN --mount=type=secret,id=SIXLABORS_LICENSE_KEY,env=SIXLABORS_LICENSE_KEY \
+    dotnet test nowplaying.tests/nowplaying.tests.csproj --no-restore --verbosity minimal
 
-# Build the application
-RUN cd nowplaying && dotnet build -c Release --no-restore
+# Mount secret for Release build
+RUN --mount=type=secret,id=SIXLABORS_LICENSE_KEY,env=SIXLABORS_LICENSE_KEY \
+    cd nowplaying && dotnet build -c Release --no-restore
 
-# Publish the application
+# Publish the application (uses --no-build, so no license check runs here)
 RUN cd nowplaying && dotnet publish -c Release -o /app/publish --no-build
 
 # Runtime stage
