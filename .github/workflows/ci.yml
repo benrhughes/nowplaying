@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '0 3 * * 1' # Rebuilds every Monday at 3:00 AM to get latest security patches
+    - cron: '0 3 * * *' # Rebuilds every day at 3:00 AM to get latest security patches
 
 jobs:
   publish:
